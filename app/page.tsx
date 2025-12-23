@@ -10,16 +10,25 @@ export default function Home() {
               DocumentDB
             </h1>
             <p className="text-xl sm:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
-              A powerful, scalable open-source document database built for modern applications
+              A powerful, scalable, MongoDB compatible open-source document database built for modern applications
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
-                href="https://github.com/microsoft/documentdb" 
+                href="https://github.com/documentdb/documentdb" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-black bg-white hover:bg-gray-100 transition-colors duration-200"
               >
                 Get Started
+              </a>
+              <a 
+                href="/packages"
+                className="inline-flex items-center px-8 py-3 border-2 border-blue-500 text-base font-medium rounded-md text-white bg-blue-500/10 hover:bg-blue-500 transition-colors duration-200"
+              >
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Download Packages
               </a>
               <a 
                 href="/docs"
@@ -39,9 +48,9 @@ export default function Home() {
               Our Mission
             </h2>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Built on the principles of transparency, freedom, and
+              Built on the principles of transparency, developer freedom, and
               standardization, our mission is to build a MongoDB compatible open
-              source document database that is built on PostgreSQL
+              source document database based on PostgreSQL
             </p>
           </div>
 
@@ -53,9 +62,9 @@ export default function Home() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-white mb-4">Visibility</h3>
+              <h3 className="text-xl font-semibold text-white mb-4">Transparency</h3>
               <p className="text-gray-400">
-                We want to ensure developers have full visibility into the underlying architecture of the engine
+                We want to ensure developers have full transparency into the underlying architecture of the engine
               </p>
             </div>
 
@@ -100,7 +109,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* The Register Article */}
-            <a 
+            <a
               href="https://www.theregister.com/2025/01/27/microsoft_builds_open_source_document/"
               target="_blank"
               rel="noopener noreferrer"
@@ -109,26 +118,35 @@ export default function Home() {
               <div className="bg-neutral-800 rounded-lg shadow-lg p-4 hover:shadow-xl hover:bg-neutral-700 transition-all duration-300 border border-neutral-700 h-full">
                 <div className="flex flex-col items-center text-center">
                   <div className="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center mb-4">
-                    <svg className="w-10 h-4" viewBox="0 0 120 20" fill="none">
-                      <rect width="120" height="20" fill="#DC2626" rx="2"/>
-                      <text x="60" y="14" fontFamily="Arial, sans-serif" fontSize="20" fontWeight="bold" fill="white" textAnchor="middle">
-                        The Register
-                      </text>
-                    </svg>
+                    <img
+                      src="/images/The Register Logo v2.png"
+                      alt="The Register"
+                      className="w-12 h-4 group-hover:scale-110 transition-transform"
+                    />
                   </div>
-                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-500/20 text-red-400 mb-3">
+                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-600/20 text-red-500 mb-3">
                     The Register
                   </span>
-                  <h3 className="text-sm font-semibold text-white mb-2 group-hover:text-red-400 transition-colors line-clamp-3">
+                  <h3 className="text-sm font-semibold text-white mb-2 group-hover:text-red-500 transition-colors line-clamp-3">
                     Microsoft builds open source document database
                   </h3>
                   <p className="text-gray-400 text-xs mb-3 line-clamp-2">
                     PostgreSQL-powered platform
                   </p>
-                  <div className="flex items-center text-red-400 group-hover:text-red-300 transition-colors mt-auto">
+                  <div className="flex items-center text-red-500 group-hover:text-red-400 transition-colors mt-auto">
                     <span className="text-xs font-medium">Read</span>
-                    <svg className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    <svg
+                      className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M17 8l4 4m0 0l-4 4m4-4H3"
+                      />
                     </svg>
                   </div>
                 </div>
@@ -136,7 +154,7 @@ export default function Home() {
             </a>
 
             {/* Hacker News Discussion */}
-            <a 
+            <a
               href="https://news.ycombinator.com/item?id=42807210"
               target="_blank"
               rel="noopener noreferrer"
@@ -146,8 +164,16 @@ export default function Home() {
                 <div className="flex flex-col items-center text-center">
                   <div className="w-12 h-12 bg-orange-600 rounded-lg flex items-center justify-center mb-4">
                     <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none">
-                      <rect width="24" height="24" fill="#FF6600" rx="2"/>
-                      <text x="12" y="16" fontFamily="Verdana, sans-serif" fontSize="12" fontWeight="bold" fill="white" textAnchor="middle">
+                      <rect width="24" height="24" fill="#FF6600" rx="2" />
+                      <text
+                        x="12"
+                        y="16"
+                        fontFamily="Verdana, sans-serif"
+                        fontSize="12"
+                        fontWeight="bold"
+                        fill="white"
+                        textAnchor="middle"
+                      >
                         Y
                       </text>
                     </svg>
@@ -163,8 +189,18 @@ export default function Home() {
                   </p>
                   <div className="flex items-center text-orange-400 group-hover:text-orange-300 transition-colors mt-auto">
                     <span className="text-xs font-medium">Join</span>
-                    <svg className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    <svg
+                      className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M17 8l4 4m0 0l-4 4m4-4H3"
+                      />
                     </svg>
                   </div>
                 </div>
@@ -172,7 +208,7 @@ export default function Home() {
             </a>
 
             {/* Phoronix Article */}
-            <a 
+            <a
               href="https://www.phoronix.com/news/Microsoft-OpenSource-DocumentDB"
               target="_blank"
               rel="noopener noreferrer"
@@ -180,27 +216,36 @@ export default function Home() {
             >
               <div className="bg-neutral-800 rounded-lg shadow-lg p-4 hover:shadow-xl hover:bg-neutral-700 transition-all duration-300 border border-neutral-700 h-full">
                 <div className="flex flex-col items-center text-center">
-                  <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center mb-4">
-                    <svg className="w-10 h-3" viewBox="0 0 80 12" fill="none">
-                      <rect width="80" height="12" fill="#2D3748" rx="1"/>
-                      <text x="40" y="9" fontFamily="Arial, sans-serif" fontSize="21" fontWeight="normal" fill="white" textAnchor="middle">
-                        phoronix
-                      </text>
-                    </svg>
+                  <div className="w-12 h-12 bg-green-800 rounded-lg flex items-center justify-center mb-4">
+                    <img
+                      src="/images/Phoronix Logo.jpg"
+                      alt="Phoronix"
+                      className="w-7 h-6 group-hover:scale-110 transition-transform"
+                    />
                   </div>
-                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-500/20 text-blue-400 mb-3">
+                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-400 mb-3">
                     Phoronix
                   </span>
-                  <h3 className="text-sm font-semibold text-white mb-2 group-hover:text-blue-400 transition-colors line-clamp-3">
+                  <h3 className="text-sm font-semibold text-white mb-2 group-hover:text-green-400 transition-colors line-clamp-3">
                     Microsoft Announces Open-Source DocumentDB
                   </h3>
                   <p className="text-gray-400 text-xs mb-3 line-clamp-2">
                     NoSQL database on PostgreSQL
                   </p>
-                  <div className="flex items-center text-blue-400 group-hover:text-blue-300 transition-colors mt-auto">
+                  <div className="flex items-center text-green-400 group-hover:text-green-300 transition-colors mt-auto">
                     <span className="text-xs font-medium">Read</span>
-                    <svg className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    <svg
+                      className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M17 8l4 4m0 0l-4 4m4-4H3"
+                      />
                     </svg>
                   </div>
                 </div>
@@ -208,7 +253,7 @@ export default function Home() {
             </a>
 
             {/* Business Wire Article */}
-            <a 
+            <a
               href="https://www.businesswire.com/news/home/20250520124276/en/YugabyteDB-Extends-Support-for-Document-Databases-With-Postgres-Extension-DocumentDB"
               target="_blank"
               rel="noopener noreferrer"
@@ -217,12 +262,11 @@ export default function Home() {
               <div className="bg-neutral-800 rounded-lg shadow-lg p-4 hover:shadow-xl hover:bg-neutral-700 transition-all duration-300 border border-neutral-700 h-full">
                 <div className="flex flex-col items-center text-center">
                   <div className="w-12 h-12 bg-blue-700 rounded-lg flex items-center justify-center mb-4">
-                    <svg className="w-9 h-5" viewBox="0 0 54 20" fill="none">
-                      <circle cx="27" cy="10" r="10" fill="#1E40AF"/>
-                      <text x="27" y="7" fontFamily="Arial, sans-serif" fontSize="18" fontWeight="bold" fill="white" textAnchor="middle">
-                        bw
-                      </text>
-                    </svg>
+                    <img
+                      src="/images/BusinessWire.png"
+                      alt="Business Wire"
+                      className="w-9 h-7 group-hover:scale-110 transition-transform"
+                    />
                   </div>
                   <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-indigo-500/20 text-indigo-400 mb-3">
                     Business Wire
@@ -235,8 +279,18 @@ export default function Home() {
                   </p>
                   <div className="flex items-center text-indigo-400 group-hover:text-indigo-300 transition-colors mt-auto">
                     <span className="text-xs font-medium">Read</span>
-                    <svg className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    <svg
+                      className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M17 8l4 4m0 0l-4 4m4-4H3"
+                      />
                     </svg>
                   </div>
                 </div>
@@ -258,78 +312,169 @@ export default function Home() {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
               Our Contributors
             </h2>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Collaborating with industry leaders to advance the document database ecosystem
+              Collaborating with industry leaders to advance the document
+              database ecosystem
             </p>
             <div className="mt-6 w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full"></div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-4 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 items-center">
+            {/* Microsoft Azure */}
+            <div className="group relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-xl blur-lg group-hover:blur-xl transition-all duration-300 opacity-0 group-hover:opacity-100"></div>
+              <div className="relative flex flex-col items-center justify-center p-8 bg-neutral-800/80 backdrop-blur-sm rounded-xl border border-neutral-700/50 hover:border-blue-500/50 transition-all duration-300 group-hover:transform group-hover:scale-105">
+                <div className="w-20 h-20 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/AzureLogo.png"
+                    alt="Microsoft Azure"
+                    className="w-12 h-12 group-hover:scale-110 transition-transform"
+                  />
+                </div>
+                <div className="text-center">
+                  <h3 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors mb-1">
+                    Microsoft
+                  </h3>
+                </div>
+              </div>
+            </div>
+
             {/* Amazon DocumentDB */}
+            <div className="group relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-orange-500/20 to-yellow-500/20 rounded-xl blur-lg group-hover:blur-xl transition-all duration-300 opacity-0 group-hover:opacity-100"></div>
+              <div className="relative flex flex-col items-center justify-center p-8 bg-neutral-800/80 backdrop-blur-sm rounded-xl border border-neutral-700/50 hover:border-orange-500/50 transition-all duration-300 group-hover:transform group-hover:scale-105">
+                <div className="w-20 h-20 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/AWS Logo.png"
+                    alt="Amazon Web Services"
+                    className="w-12 h-12 group-hover:scale-110 transition-transform"
+                  />
+                </div>
+                <div className="text-center">
+                  <h3 className="text-sm font-bold text-white group-hover:text-orange-300 transition-colors mb-1">
+                    Amazon
+                  </h3>
+                </div>
+              </div>
+            </div>
+
+            {/* Rippling */}
+            <div className="group relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-xl blur-lg group-hover:blur-xl transition-all duration-300 opacity-0 group-hover:opacity-100"></div>
+              <div className="relative flex flex-col items-center justify-center p-8 bg-neutral-800/80 backdrop-blur-sm rounded-xl border border-neutral-700/50 hover:border-blue-500/50 transition-all duration-300 group-hover:transform group-hover:scale-105">
+                <div className="w-60 h-20 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/Rippling Logo no background.png"
+                    alt="Rippling"
+                    className="w-12 h-12 group-hover:scale-110 transition-transform"
+                  />
+                </div>
+                <div className="text-center">
+                  <h3 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors mb-1">
+                    Rippling
+                  </h3>
+                </div>
+              </div>
+            </div>
 
             {/* YugabyteDB */}
             <div className="group relative">
               <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-xl blur-lg group-hover:blur-xl transition-all duration-300 opacity-0 group-hover:opacity-100"></div>
               <div className="relative flex flex-col items-center justify-center p-8 bg-neutral-800/80 backdrop-blur-sm rounded-xl border border-neutral-700/50 hover:border-blue-500/50 transition-all duration-300 group-hover:transform group-hover:scale-105">
                 <div className="w-20 h-20 flex items-center justify-center mb-4">
-                  <img src="/images/YugabyteLogo.png" alt="YugabyteDB" className="w-9 h-9 group-hover:scale-110 transition-transform" />
+                  <img
+                    src="/images/YugabyteLogo.png"
+                    alt="YugabyteDB"
+                    className="w-9 h-9 group-hover:scale-110 transition-transform"
+                  />
                 </div>
                 <div className="text-center">
-                  <h3 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors mb-1">YugabyteDB</h3>
-                  <p className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors">Distributed SQL</p>
+                  <h3 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors mb-1">
+                    YugabyteDB
+                  </h3>
                 </div>
               </div>
             </div>
 
-            {/* Microsoft Azure */}
+            {/* AB InBev */}
             <div className="group relative">
               <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-xl blur-lg group-hover:blur-xl transition-all duration-300 opacity-0 group-hover:opacity-100"></div>
               <div className="relative flex flex-col items-center justify-center p-8 bg-neutral-800/80 backdrop-blur-sm rounded-xl border border-neutral-700/50 hover:border-blue-500/50 transition-all duration-300 group-hover:transform group-hover:scale-105">
-                <div className="w-20 h-20 flex items-center justify-center mb-4">
-                  <img src="/images/AzureLogo.png" alt="Microsoft Azure" className="w-12 h-12 group-hover:scale-110 transition-transform" />
+                <div className="w-21 h-20 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/AB InBev transparent logo.png"
+                    alt="AB InBev"
+                    className="w-15 h-12 group-hover:scale-110 transition-transform"
+                  />
                 </div>
                 <div className="text-center">
-                  <h3 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors mb-1">Microsoft</h3>
-                  <p className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors">Azure</p>
+                  <h3 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors mb-1">
+                    AB InBev
+                  </h3>
                 </div>
               </div>
             </div>
-
-            {/* FerretDB */}
+            
+            {/* Ferret DB */}
             <div className="group relative">
               <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-xl blur-lg group-hover:blur-xl transition-all duration-300 opacity-0 group-hover:opacity-100"></div>
               <div className="relative flex flex-col items-center justify-center p-8 bg-neutral-800/80 backdrop-blur-sm rounded-xl border border-neutral-700/50 hover:border-blue-500/50 transition-all duration-300 group-hover:transform group-hover:scale-105">
-                <div className="w-20 h-20 flex items-center justify-center mb-4">
-                  <img src="/images/FerretDBLogo.png" alt="FerretDB" className="w-12 h-12 group-hover:scale-110 transition-transform" />
+                <div className="w-21 h-20 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/FerretDBLogo-inverse.png"
+                    alt="Ferret DB"
+                    className="w-15 h-12 group-hover:scale-110 transition-transform"
+                  />
                 </div>
                 <div className="text-center">
-                  <h3 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors mb-1">FerretDB</h3>
-                  <p className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors">Open-source document database</p>
+                  <h3 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors mb-1">
+                    Ferret DB
+                  </h3>
                 </div>
               </div>
             </div>
           </div>
 
-
-
           {/* Artistic connection lines */}
           <div className="hidden lg:block absolute inset-0 pointer-events-none">
             <svg className="w-full h-full opacity-20" viewBox="0 0 800 400">
-              <path d="M150 200 Q400 100 650 200" stroke="url(#gradient1)" strokeWidth="1" fill="none"/>
-              <path d="M150 200 Q400 300 650 200" stroke="url(#gradient2)" strokeWidth="1" fill="none"/>
+              <path
+                d="M150 200 Q400 100 650 200"
+                stroke="url(#gradient1)"
+                strokeWidth="1"
+                fill="none"
+              />
+              <path
+                d="M150 200 Q400 300 650 200"
+                stroke="url(#gradient2)"
+                strokeWidth="1"
+                fill="none"
+              />
               <defs>
-                <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#3B82F6" stopOpacity="0"/>
-                  <stop offset="50%" stopColor="#8B5CF6" stopOpacity="1"/>
-                  <stop offset="100%" stopColor="#EF4444" stopOpacity="0"/>
+                <linearGradient
+                  id="gradient1"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="0%"
+                >
+                  <stop offset="0%" stopColor="#3B82F6" stopOpacity="0" />
+                  <stop offset="50%" stopColor="#8B5CF6" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#EF4444" stopOpacity="0" />
                 </linearGradient>
-                <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#10B981" stopOpacity="0"/>
-                  <stop offset="50%" stopColor="#F59E0B" stopOpacity="1"/>
-                  <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0"/>
+                <linearGradient
+                  id="gradient2"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="0%"
+                >
+                  <stop offset="0%" stopColor="#10B981" stopOpacity="0" />
+                  <stop offset="50%" stopColor="#F59E0B" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0" />
                 </linearGradient>
               </defs>
             </svg>
@@ -347,7 +492,7 @@ export default function Home() {
             Join us as we build the future of document databases together
           </p>
           <a 
-            href="https://github.com/microsoft/documentdb" 
+            href="https://github.com/documentdb/documentdb" 
             target="_blank" 
             rel="noopener noreferrer"
             className="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-black bg-white hover:bg-gray-100 transition-colors duration-200"

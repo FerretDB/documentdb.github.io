@@ -1,23 +1,24 @@
+
 "use client";
 import { useState } from "react";
 
 export default function Docs() {
   const [currentPage, setCurrentPage] = useState("main");
-  const [selectedOperator, setSelectedOperator] = useState("Accumulators");
+  const [selectedOperator, setSelectedOperator] = useState("Accumulator");
   const [selectedPostgresItem, setSelectedPostgresItem] =
     useState("Components");
   const [selectedGettingStartedItem, setSelectedGettingStartedItem] = useState(
-    "VS Code Extension Quick Start",
+    "Python Setup Guide",
   );
 
   const operatorCategories = [
-    "Accumulators",
+    "Accumulator",
     "Aggregation",
-    "Arithmetic Expressions",
-    "Array Expressions",
+    "Arithmetic Expression",
+    "Array Expression",
     "Array Query",
     "Array Update",
-    "Bitwise Operators",
+    "Bitwise",
     "Bitwise Query",
     "Bitwise Update",
     "Boolean Expression",
@@ -36,16 +37,15 @@ export default function Docs() {
     "Timestamp Expression",
     "Set Expression",
     "Variable Expression",
-    "Window Operators"
+    "Window"
   ];
 
   const postgresMenuItems = ["Components", "Functions"];
 
   const gettingStartedMenuItems = [
-    "VS Code Extension Quick Start",
-    "MongoDB Shell Quick Start",
     "Python Setup Guide",
-    "Node.js Setup Guide",
+    "VS Code Extension Quick Start",
+    "MongoDB Shell Quick Start"
   ];
 
   if (currentPage === "postgres-api") {
@@ -796,115 +796,6 @@ docker image rm -f ghcr.io/microsoft/documentdb/documentdb-local:latest || echo 
                       </div>
                     </div>
                   </div>
-
-                  {/* Debugging and Troubleshooting */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Debugging and Troubleshooting
-                    </h3>
-
-                    <div className="space-y-4">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          1. Common issues and solutions
-                        </h4>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          2. Using the extension logs
-                        </h4>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          3. Getting support
-                        </h4>
-                        <ul className="space-y-2 text-gray-300">
-                          <li className="flex items-start">
-                            <span className="text-blue-400 mr-3 mt-1">•</span>
-                            <span>
-                              Visit our{" "}
-                              <a
-                                href="https://github.com/microsoft/vscode-documentdb"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-blue-400 hover:text-blue-300 underline"
-                              >
-                                GitHub repository
-                              </a>
-                            </span>
-                          </li>
-                          <li className="flex items-start">
-                            <span className="text-blue-400 mr-3 mt-1">•</span>
-                            <span>
-                              Join the community discussions on{" "}
-                              <a
-                                href="#"
-                                className="text-blue-400 hover:text-blue-300 underline"
-                              >
-                                Discord
-                              </a>
-                            </span>
-                          </li>
-                          <li className="flex items-start">
-                            <span className="text-blue-400 mr-3 mt-1">•</span>
-                            <span>Check documentation</span>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Next Steps */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-4">
-                      Next Steps
-                    </h3>
-                    <ul className="space-y-3 text-gray-300">
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>
-                          Explore advanced querying capabilities in the{" "}
-                          <button
-                            onClick={() => setCurrentPage("api-reference")}
-                            className="text-blue-400 hover:text-blue-300 underline"
-                          >
-                            API Reference
-                          </button>
-                        </span>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>
-                          Learn about indexing strategies in the{" "}
-                          <button
-                            onClick={() => setCurrentPage("architecture")}
-                            className="text-blue-400 hover:text-blue-300 underline"
-                          >
-                            Architecture
-                          </button>{" "}
-                          section
-                        </span>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>
-                          Connect your application using one of our{" "}
-                          <button
-                            onClick={() =>
-                              setSelectedGettingStartedItem(
-                                "Python Setup Guide",
-                              )
-                            }
-                            className="text-blue-400 hover:text-blue-300 underline"
-                          >
-                            Language Guides
-                          </button>
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
                 </div>
               ) : selectedGettingStartedItem === "MongoDB Shell Quick Start" ? (
                 <div className="space-y-8">
@@ -1173,102 +1064,7 @@ db.users.createIndex({ email: 1 })
 
 // Compound index
 db.users.createIndex({ name: 1, email: 1 })
-
-// Text index
-db.articles.createIndex({ content: "text" })
-
-// Geospatial index
-db.places.createIndex({ location: "2dsphere" })
-
-// Vector index
-db.products.createIndex({ 
-  embedding: "vector",
-  vectorOptions: { dimensions: 384 }
-})`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          3. Index strategies
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`// Unique index
-db.users.createIndex({ email: 1 }, { unique: true })
-
-// Partial index
-db.orders.createIndex(
-  { orderDate: 1 },
-  { partialFilterExpression: { status: "active" } }
-)`}
-                          </pre>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Advanced Features */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Advanced Features
-                    </h3>
-
-                    <div className="space-y-6">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          1. Aggregation pipeline
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`db.orders.aggregate([
-{ $match: { status: "completed" } },
-{ $group: {
-    _id: "$customer",
-    total: { $sum: "$amount" },
-    count: { $sum: 1 }
-  }},
-  { $sort: { total: -1 } }
-])`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          2. Vector search operations
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`db.products.find({
-$vectorSearch: {
-    queryVector: [0.1, 0.2, 0.3],
-    path: "embedding",
-    numCandidates: 100,
-    limit: 10
-  }
-})`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          3. Geospatial queries
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`db.places.find({
-location: {
-  $near: {
-    $geometry: {
-      type: "Point",
-      coordinates: [-73.9667, 40.78]
-    },
-    $maxDistance: 1000
-  }
-}})`}
+`}
                           </pre>
                         </div>
                       </div>
@@ -1284,22 +1080,7 @@ location: {
                     <div className="space-y-6">
                       <div>
                         <h4 className="text-lg font-medium text-white mb-3">
-                          1. Server status commands
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`// Get server status
-db.serverStatus()
-
-// Get server information
-db.runCommand({ buildInfo: 1 })`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          2. Database statistics
+                          1. Database statistics
                         </h4>
                         <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
                           <pre className="text-green-400 font-mono text-sm">
@@ -1314,7 +1095,7 @@ db.users.stats()`}
 
                       <div>
                         <h4 className="text-lg font-medium text-white mb-3">
-                          3. Collection statistics
+                          2. Collection statistics
                         </h4>
                         <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
                           <pre className="text-green-400 font-mono text-sm">
@@ -1328,113 +1109,13 @@ db.users.stats().indexSizes`}
                       </div>
                     </div>
                   </div>
-
-                  {/* Best Practices */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Best Practices
-                    </h3>
-
-                    <div className="space-y-6">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          1. Connection management
-                        </h4>
-                        <ul className="space-y-2 text-gray-300">
-                          <li className="flex items-start">
-                            <span className="text-purple-400 mr-3 mt-1">-</span>
-                            <span>Use connection pooling</span>
-                          </li>
-                          <li className="flex items-start">
-                            <span className="text-purple-400 mr-3 mt-1">-</span>
-                            <span>Set appropriate timeouts</span>
-                          </li>
-                          <li className="flex items-start">
-                            <span className="text-purple-400 mr-3 mt-1">-</span>
-                            <span>Handle reconnection logic</span>
-                          </li>
-                        </ul>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          2. Query optimization
-                        </h4>
-                        <ul className="space-y-2 text-gray-300">
-                          <li className="flex items-start">
-                            <span className="text-purple-400 mr-3 mt-1">-</span>
-                            <span>Use explain() for query analysis</span>
-                          </li>
-                          <li className="flex items-start">
-                            <span className="text-purple-400 mr-3 mt-1">-</span>
-                            <span>Create appropriate indexes</span>
-                          </li>
-                          <li className="flex items-start">
-                            <span className="text-purple-400 mr-3 mt-1">-</span>
-                            <span>Monitor query performance</span>
-                          </li>
-                        </ul>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          3. Error handling
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`try {
-    db.users.insertOne({ _id: 1, name: "Test" })
-  } catch (error) {
-  print("Error:", error.message)
-}`}
-                          </pre>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Next Steps */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-4">
-                      Next Steps
-                    </h3>
-                    <ul className="space-y-3 text-gray-300">
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>
-                          Explore the API reference for advanced features
-                        </span>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>
-                          Learn about advanced features in the{" "}
-                          <button
-                            onClick={() => setCurrentPage("architecture")}
-                            className="text-blue-400 hover:text-blue-300 underline"
-                          >
-                            Architecture
-                          </button>{" "}
-                          section
-                        </span>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>
-                          Connect your application using one of our language
-                          guides
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
                 </div>
               ) : selectedGettingStartedItem === "Python Setup Guide" ? (
                 <div className="space-y-8">
                   {/* Introduction */}
                   <div className="mb-8">
                     <p className="text-gray-300 text-lg leading-relaxed">
-                      Learn how to set up and use DocumentDB with Python using
-                      the official MongoDB Python driver (PyMongo).
+                      Learn how to set up and use DocumentDB with Python using the MongoDB Python driver (PyMongo).
                     </p>
                   </div>
 
@@ -1454,588 +1135,50 @@ db.users.stats().indexSizes`}
                       </li>
                       <li className="flex items-start">
                         <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>
-                          DocumentDB installed and running (see Pre-built
-                          Packages)
-                        </span>
+                        <span>Docker</span>
                       </li>
                       <li className="flex items-start">
                         <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>Basic Python knowledge</span>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>Git installed (for cloning the repository)</span>
+                        <span>Git (for cloning the repository)</span>
                       </li>
                     </ul>
                   </div>
 
-                  {/* Installation */}
+                  {/* Step 1: Install Python */}
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                     <h3 className="text-2xl font-semibold text-white mb-6">
-                      Installation
+                      Step 1: Install Python
                     </h3>
 
-                    <div className="space-y-6">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          1. Installing the MongoDB Python driver
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`pip install pymongo`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          2. Optional dependencies
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`pip install dnspython  # For connection string support`}
-                          </pre>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Project Setup */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Project Setup (skip if already done)
-                    </h3>
-
-                    <div>
-                      <h4 className="text-lg font-medium text-white mb-3">
-                        1. Setting up DocumentDB with Docker
-                      </h4>
-                      <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30 mb-4">
-                        <pre className="text-green-400 font-mono text-sm overflow-x-auto">
-                          {`# Pull the latest DocumentDB Docker image
-docker pull ghcr.io/microsoft/documentdb/documentdb-local:latest
-
-# Tag the image for convenience
-docker tag ghcr.io/microsoft/documentdb/documentdb-local:latest documentdb
-
-# Run the container with your chosen username and password
-docker run -dt -p 10260:10260 --name documentdb-container documentdb --username <YOUR_USERNAME> --password <YOUR_PASSWORD>
-docker image rm -f ghcr.io/microsoft/documentdb/documentdb-local:latest || echo "No existing documentdb image to remove"`}
-                        </pre>
-                      </div>
-                      <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-4 mb-4">
-                        <p className="text-blue-200 text-sm">
-                          <span className="font-medium">Note:</span> Replace{" "}
-                          <code className="bg-blue-900/30 px-1 rounded">
-                            &lt;YOUR_USERNAME&gt;
-                          </code>{" "}
-                          and{" "}
-                          <code className="bg-blue-900/30 px-1 rounded">
-                            &lt;YOUR_PASSWORD&gt;
-                          </code>{" "}
-                          with your desired credentials. You must set these when
-                          creating the container for authentication to work.
-                        </p>
-                      </div>
-                      <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-4">
-                        <p className="text-blue-200 text-sm">
-                          <span className="font-medium">Port Note:</span> Port{" "}
-                          <code className="bg-blue-900/30 px-1 rounded">
-                            10260
-                          </code>{" "}
-                          is used by default in these instructions to avoid
-                          conflicts with other local database services. You can
-                          use port{" "}
-                          <code className="bg-blue-900/30 px-1 rounded">
-                            27017
-                          </code>{" "}
-                          (the standard MongoDB port) or any other available
-                          port if you prefer. If you do, be sure to update the
-                          port number in both your{" "}
-                          <code className="bg-blue-900/30 px-1 rounded">
-                            docker run
-                          </code>{" "}
-                          command and your connection string accordingly.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Connecting to DocumentDB */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Connecting to DocumentDB
-                    </h3>
-
-                    <div className="space-y-6">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          1. Basic Connection
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`import pymongo
-import sys
-
-# Create a MongoDB client and open a connection to DocumentDB
-client = pymongo.MongoClient(
-  'mongodb://localhost:27017'
-)
-
-# Specify the database to be used
-db = client.sample_database
-
-# Specify the collection
-collection = db.sample_collection`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          2. Connection with Authentication
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`# With username and password
-client = pymongo.MongoClient(
-  'mongodb://username:password@localhost:27017'
-)`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          3. Connection with Options
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`# With additional options
-client = pymongo.MongoClient(
-  'mongodb://localhost:27017',
-   maxPoolSize=50,
-   retryWrites=False,
-   w='majority'
-)`}
-                          </pre>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Basic Operations */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Basic Operations
-                    </h3>
-
-                    <div className="space-y-6">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          1. Creating collections
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`# Create a new collection
-db.create_collection('users')
-
-# Create a collection with options
-db.create_collection('logs')`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          2. Document operations
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`# Insert a single document
-collection.insert_one({
-  'name': 'John Doe',
-  'email': 'john@example.com',
-  'created_at': datetime.utcnow()
-})
-
-# Insert multiple documents
-collection.insert_many([
-  {'name': 'Jane Smith', 'email': 'jane@example.com'},
-  {'name': 'Bob Johnson', 'email': 'bob@example.com'}
-])
-
-# Find documents
-result = collection.find({'name': 'John Doe'})
-
-# Find with projection
-result = collection.find(
-    {'email': {'$regex': '@example.com$'}},
-    {'name': 1, 'email': 1, '_id': 0}
-)
-
-# Update a document
-collection.update_one(
-    {'name': 'John Doe'},
-    {'$set': {'status': 'active'}}
-)
-
-# Delete documents
-collection.delete_one({'name': 'John Doe'})`}
-                          </pre>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Working with BSON Types */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Working with BSON Types
-                    </h3>
-
-                    <div className="space-y-6">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          1. ObjectId
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`from bson import ObjectId
-
-# Find by ObjectId
-doc = collection.find_one({'_id': ObjectId('...')})`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          2. DateTime
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`from datetime import datetime
-
-# Insert with timestamp
-collection.insert_one({
-    'name': 'Event',
-    'timestamp': datetime.utcnow()
-})`}
-                          </pre>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Advanced Features */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Advanced Features
-                    </h3>
-
-                    <div className="space-y-6">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          1. Bulk operations
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`# Initialize bulk operations
-bulk = collection.initialize_ordered_bulk_op()
-
-# Add operations
-bulk.find({'status': 'pending'}).update({'$set': {'status': 'processed'}})
-bulk.find({'age': {'$lt': 18}}).delete()
-
-# Execute
-result = bulk.execute()`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          2. Aggregation framework
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`pipeline = [
-    {'$match': {'status': 'active'}},
-    {'$group': {
-        '_id': '$type',
-        'count': {'$sum': 1},
-        'avg_value': {'$avg': '$value'}
-    }}
-]
-results = collection.aggregate(pipeline)`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          3. Vector search
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`# Vector similarity search
-results = collection.find({
-    '$vectorSearch': {
-        'queryVector': [0.1, 0.2, 0.3],
-        'path': 'embeddings',
-        'numCandidates': 100,
-        'limit': 10
-    }
-})`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          4. PostgreSQL Integration
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`# Access PostgreSQL features directly
-from documentdb_api import DocumentDB
-
-# Initialize DocumentDB with PostgreSQL support
-db = DocumentDB(client)
-
-# Execute SQL queries on BSON documents
-result = db.sql_query(
-    "SELECT jsonb_path_query(data, '$.name') FROM collection WHERE data @? '$.age > 21'"
-)`}
-                          </pre>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Error Handling */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Error Handling
-                    </h3>
-
-                    <div className="space-y-6">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          1. Connection errors
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`try:
-client = pymongo.MongoClient(connection_string)
-client.admin.command('ping')
-except pymongo.errors.ConnectionError as e:
-print(f"Connection error: {e}")`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          2. Operation errors
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`from pymongo.errors import OperationFailure
-
-try:
-    result = collection.insert_one({'_id': existing_id})
-except OperationFailure as e:
-    print(f"Operation failed: {e}")`}
-                          </pre>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Best Practices */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Best Practices
-                    </h3>
-
-                    <div className="space-y-6">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          1. Connection pooling
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`# Configure connection pool
-client = pymongo.MongoClient(
-    connection_string,
-    maxPoolSize=50,
-    waitQueueTimeoutMS=2000
-)`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          2. Query optimization
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`# Use explain for query analysis
-explanation = collection.find({'status': 'active'}).explain()`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          3. Proper cleanup
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`# Always close connections when done
-try:
-    # Your code here
-finally:
-    client.close()`}
-                          </pre>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Sample Application */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-4">
-                      Sample Application
-                    </h3>
                     <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
                       <pre className="text-green-400 font-mono text-sm">
-                        {`from flask import Flask, jsonify
-from pymongo import MongoClient
-from datetime import datetime
-
-app = Flask(__name__)
-client = MongoClient('mongodb://localhost:27017/')
-db = client.sample_database
-
-@app.route('/users', methods=['GET'])
-def get_users():
-    users = list(db.users.find({}, {'_id': 0}))
-    return jsonify(users)
-
-@app.route('/user/<name>', methods=['GET'])
-def get_user(name):
-    user = db.users.find_one({'name': name}, {'_id': 0})
-    return jsonify(user)
-
-if __name__ == '__main__':
-    app.run(debug=True)`}
+                {`pip install pymongo`}
                       </pre>
                     </div>
                   </div>
 
-                  {/* Next Steps */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-4">
-                      Next Steps
-                    </h3>
-                    <ul className="space-y-3 text-gray-300">
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>
-                          Explore advanced features in the{" "}
-                          <button
-                            onClick={() => setCurrentPage("api-reference")}
-                            className="text-blue-400 hover:text-blue-300 underline"
-                          >
-                            API Reference
-                          </button>
-                        </span>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>
-                          Learn about indexing strategies in the{" "}
-                          <button
-                            onClick={() => setCurrentPage("architecture")}
-                            className="text-blue-400 hover:text-blue-300 underline"
-                          >
-                            Architecture
-                          </button>
-                        </span>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>
-                          Check out the{" "}
-                          <button
-                            onClick={() =>
-                              setSelectedGettingStartedItem(
-                                "MongoDB Shell Quick Start",
-                              )
-                            }
-                            className="text-blue-400 hover:text-blue-300 underline"
-                          >
-                            MongoDB Shell Guide
-                          </button>{" "}
-                          for additional query examples
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              ) : selectedGettingStartedItem === "Node.js Setup Guide" ? (
-                <div className="space-y-8">
-                  {/* Introduction */}
-                  <div className="mb-8">
-                    <p className="text-gray-300 text-lg leading-relaxed">
-                      Learn how to set up and use DocumentDB with Node.js using
-                      the official MongoDB Node.js driver.
-                    </p>
-                  </div>
-
-                  {/* Prerequisites */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-4">
-                      Prerequisites
-                    </h3>
-                    <ul className="space-y-2 text-gray-300">
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>Node.js 14.x or later</span>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>npm or yarn package manager</span>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>DocumentDB installed and running</span>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>Basic Node.js knowledge</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  {/* Setting up DocumentDB with Docker */}
+                  {/* Step 2: Install optional dependencies */}
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                     <h3 className="text-2xl font-semibold text-white mb-6">
-                      Setting up DocumentDB with Docker
+                      Step 2: Install optional dependencies
                     </h3>
-                    <p className="text-gray-300 mb-4">
-                      Before connecting from Node.js, make sure you have a
-                      running DocumentDB instance using Docker:
-                    </p>
+
+                    <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
+                      <pre className="text-green-400 font-mono text-sm">
+                {`pip install dnspython`}
+                      </pre>
+                    </div>
+                  </div>
+
+                  {/* Step 3: Setup DocumentDB using Docker */}
+                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
+                    <h3 className="text-2xl font-semibold text-white mb-6">
+                      Step 3: Setup DocumentDB using Docker
+                    </h3>
 
                     <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30 mb-4">
                       <pre className="text-green-400 font-mono text-sm overflow-x-auto">
-                        {`# Pull the latest DocumentDB Docker image
+                {`# Pull the latest DocumentDB Docker image
 docker pull ghcr.io/microsoft/documentdb/documentdb-local:latest
 
 # Tag the image for convenience
@@ -2046,6 +1189,13 @@ docker run -dt -p 10260:10260 --name documentdb-container documentdb --username 
 docker image rm -f ghcr.io/microsoft/documentdb/documentdb-local:latest || echo "No existing documentdb image to remove"`}
                       </pre>
                     </div>
+
+                    <div className="bg-orange-900/20 border border-orange-500/30 rounded-lg p-4 mb-4">
+                      <p className="text-orange-200 text-sm">
+                        <span className="font-medium">Note:</span> During the transition to the Linux Foundation, Docker images may still be hosted on Microsoft's container registry. These will be migrated to the new DocumentDB organization as the transition completes.
+                      </p>
+                    </div>
+
                     <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-4 mb-4">
                       <p className="text-blue-200 text-sm">
                         <span className="font-medium">Note:</span> Replace{" "}
@@ -2056,25 +1206,21 @@ docker image rm -f ghcr.io/microsoft/documentdb/documentdb-local:latest || echo 
                         <code className="bg-blue-900/30 px-1 rounded">
                           &lt;YOUR_PASSWORD&gt;
                         </code>{" "}
-                        with your desired credentials. You must set these when
-                        creating the container for authentication to work.
+                        with your desired credentials. You must set these when creating the container for authentication to work.
                       </p>
                     </div>
+
                     <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-4">
                       <p className="text-blue-200 text-sm">
                         <span className="font-medium">Port Note:</span> Port{" "}
                         <code className="bg-blue-900/30 px-1 rounded">
                           10260
                         </code>{" "}
-                        is used by default in these instructions to avoid
-                        conflicts with other local database services. You can
-                        use port{" "}
+                        is used by default in these instructions to avoid conflicts with other local database services. You can use port{" "}
                         <code className="bg-blue-900/30 px-1 rounded">
                           27017
                         </code>{" "}
-                        (the standard MongoDB port) or any other available port
-                        if you prefer. If you do, be sure to update the port
-                        number in both your{" "}
+                        (the standard MongoDB port) or any other available port if you prefer. If you do, be sure to update the port number in both your{" "}
                         <code className="bg-blue-900/30 px-1 rounded">
                           docker run
                         </code>{" "}
@@ -2083,356 +1229,119 @@ docker image rm -f ghcr.io/microsoft/documentdb/documentdb-local:latest || echo 
                     </div>
                   </div>
 
-                  {/* Installation */}
+                  {/* Step 4: Initialize the pymongo client */}
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                     <h3 className="text-2xl font-semibold text-white mb-6">
-                      Installation
+                      Step 4: Initialize the pymongo client with the credentials from the previous step
                     </h3>
 
-                    <div className="space-y-6">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          1. Creating a new Node.js project
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`mkdir my-documentdb-app
-cd my-documentdb-app
-npm init -y`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          2. Installing the MongoDB driver
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`npm install mongodb`}
-                          </pre>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Connecting to DocumentDB */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-4">
-                      Connecting to DocumentDB
-                    </h3>
                     <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
                       <pre className="text-green-400 font-mono text-sm">
-                        {`const { MongoClient } = require('mongodb');
+                {`import pymongo
+from pymongo import MongoClient
 
-const uri = 'mongodb://localhost:27017';
-const client = new MongoClient(uri);
-
-async function connect() {
-  try {
-    await client.connect();
-    const db = client.db('your_database');
-      return db;
-  } catch (error) {
-    console.error('Connection error:', error);
-    throw error;
-  }
-}`}
+# Create a MongoDB client and open a connection to DocumentDB
+client = pymongo.MongoClient(
+    'mongodb://<YOUR_USERNAME>:<YOUR_PASSWORD>@localhost:10260/?tls=true&tlsAllowInvalidCertificates=true'
+                )`}
                       </pre>
                     </div>
                   </div>
 
-                  {/* Basic Operations */}
+                  {/* Step 5: Create a database and collection */}
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                     <h3 className="text-2xl font-semibold text-white mb-6">
-                      Basic Operations
+                      Step 5: Create a database and collection
                     </h3>
 
-                    <div className="space-y-6">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          1. Creating collections
-                        </h4>
-                        <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
-                          <pre className="text-green-400 font-mono text-sm">
-                            {`const collection = db.collection('your_collection');`}
-                          </pre>
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-3">
-                          2. Document operations
-                        </h4>
-                        <ul className="space-y-2 text-gray-300">
-                          <li className="flex items-start">
-                            <span className="text-purple-400 mr-3 mt-1">-</span>
-                            <span>Insert operations</span>
-                          </li>
-                          <li className="flex items-start">
-                            <span className="text-purple-400 mr-3 mt-1">-</span>
-                            <span>Find operations</span>
-                          </li>
-                          <li className="flex items-start">
-                            <span className="text-purple-400 mr-3 mt-1">-</span>
-                            <span>Update operations</span>
-                          </li>
-                          <li className="flex items-start">
-                            <span className="text-purple-400 mr-3 mt-1">-</span>
-                            <span>Delete operations</span>
-                          </li>
-                        </ul>
-                      </div>
+                    <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
+                      <pre className="text-green-400 font-mono text-sm">
+                {`quickStartDatabase = client["quickStartDatabase"]
+quickStartCollection = quickStartDatabase.create_collection("quickStartCollection")`}
+                      </pre>
                     </div>
                   </div>
 
-                  {/* Working with Promises and Async/Await */}
+                  {/* Step 6: Insert documents */}
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                     <h3 className="text-2xl font-semibold text-white mb-6">
-                      Working with Promises and Async/Await
+                      Step 6: Insert documents
                     </h3>
 
-                    <div className="space-y-4">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          1. Promise-based operations
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          2. Async/await patterns
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          3. Error handling
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          4. Connection management
-                        </h4>
-                      </div>
+                    <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
+                      <pre className="text-green-400 font-mono text-sm">
+                {`# Insert a single document
+quickStartCollection.insert_one({
+       'name': 'John Doe',
+       'email': 'john@email.com',
+       'address': '123 Main St, Anytown, USA',
+       'phone': '555-1234'
+   })
+
+# Insert multiple documents
+quickStartCollection.insert_many([
+    {
+        'name': 'Jane Smith',
+        'email': 'jane@email.com',
+        'address': '456 Elm St, Othertown, USA',
+        'phone': '555-5678'
+    },
+    {
+        'name': 'Alice Johnson',
+        'email': 'alice@email.com',
+        'address': '789 Oak St, Sometown, USA',
+        'phone': '555-8765'
+    }
+])`}
+                      </pre>
                     </div>
                   </div>
 
-                  {/* Advanced Features */}
+                  {/* Step 7: Read documents */}
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                     <h3 className="text-2xl font-semibold text-white mb-6">
-                      Advanced Features
+                      Step 7: Read documents
                     </h3>
 
-                    <div className="space-y-4">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          1. Bulk operations
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          2. Aggregation framework
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          3. Vector search
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          4. Geospatial queries
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          5. Change streams
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          6. Transactions
-                        </h4>
-                      </div>
+                    <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
+                      <pre className="text-green-400 font-mono text-sm">
+                {`# Read all documents
+for document in quickStartCollection.find():
+    print(document)
+
+# Read a specific document
+singleDocumentReadResult = quickStartCollection.find_one({'name': 'John Doe'})
+    print(singleDocumentReadResult)`}
+                      </pre>
                     </div>
                   </div>
 
-                  {/* Error Handling */}
+                  {/* Step 8: Run aggregation pipeline query */}
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Error Handling
+                    <h3 className="text-2xl font-semibent text-white mb-6">
+                      Step 8: Run aggregation pipeline query
                     </h3>
 
-                    <div className="space-y-4">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          1. Connection errors
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          2. Operation errors
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          3. Timeout handling
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          4. Retry strategies
-                        </h4>
-                      </div>
+                    <div className="bg-neutral-900/50 rounded-lg p-4 border border-neutral-600/30">
+                      <pre className="text-green-400 font-mono text-sm">
+                {`pipeline = [
+    {'$match': {'name': 'Alice Johnson'}},
+    {'$project': {
+        '_id': 0,
+        'name': 1,
+        'email': 1
+    }}
+]
+
+results = quickStartCollection.aggregate(pipeline)
+print("Aggregation results:")
+for eachDocument in results:
+    print(eachDocument)`}
+                      </pre>
                     </div>
-                  </div>
-
-                  {/* Best Practices */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Best Practices
-                    </h3>
-
-                    <div className="space-y-4">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          1. Connection pooling
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          2. Query optimization
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          3. Bulk operations
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          4. Error handling
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          5. Security considerations
-                        </h4>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Sample Applications */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Sample Applications
-                    </h3>
-
-                    <div className="space-y-4">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          1. Basic CRUD application
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          2. REST API with Express
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          3. Vector search example
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          4. Real-time applications with change streams
-                        </h4>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Testing */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Testing
-                    </h3>
-
-                    <div className="space-y-4">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          1. Setting up test environment
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          2. Unit testing with Jest/Mocha
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          3. Integration testing
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          4. Mock testing
-                        </h4>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Deployment */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-6">
-                      Deployment
-                    </h3>
-
-                    <div className="space-y-4">
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          1. Development setup
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          2. Production considerations
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          3. Monitoring and logging
-                        </h4>
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-medium text-white mb-2">
-                          4. Performance optimization
-                        </h4>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Next Steps */}
-                  <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
-                    <h3 className="text-2xl font-semibold text-white mb-4">
-                      Next Steps
-                    </h3>
-                    <ul className="space-y-3 text-gray-300">
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>Explore advanced features</span>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>Learn about indexing strategies</span>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-blue-400 mr-3 mt-1">•</span>
-                        <span>Build your first application</span>
-                      </li>
-                    </ul>
                   </div>
                 </div>
-              ) : (
+              ): (
                 // Keep your existing content for other menu items
                 <div className="space-y-8">
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
@@ -2548,14 +1457,13 @@ async function connect() {
                 </h2>
                 <div className="w-24 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-green-500 rounded-full mb-6"></div>
                 <p className="text-gray-400 text-lg">
-                  Comprehensive documentation for{" "}
-                  {selectedOperator.toLowerCase()} operators and their usage
-                  patterns.
+                  List of supported {selectedOperator} operators. Detailed
+                  usage samples coming soon!
                 </p>
               </div>
 
               {/* Content based on selected operator */}
-              {selectedOperator === "Accumulators" ? (
+              {selectedOperator === "Accumulator" ? (
                 <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                   <h3 className="text-xl font-semibold text-white mb-4">
                     Accumulator Operators
@@ -2598,7 +1506,42 @@ async function connect() {
                     Aggregation Operators
                   </h3>
                   <div className="grid gap-3">
-                    {["$count", "$facet", "$geoNear", "$lookup", "$match"].map(
+                    {[
+                        "$addFields",
+                        "$bucket",
+                        "$changeStreams",
+                        "$collstats",
+                        "$convert",
+                        "$count",
+                        "$densify",
+                        "documents",
+                        "$facet", 
+                        "$fill",  
+                        "$geoNear", 
+                        "$group",
+                        "$indexStats",
+                        "$isNumber",
+                        "$lookup", 
+                        "$match",
+                        "$merge",
+                        "$out",
+                        "$redact",
+                        "$replaceWith",
+                        "$sample",
+                        "$set",
+                        "$skip",
+                        "$sort",
+                        "$sortByCount",
+                        "$toBool",
+                        "$toDate",
+                        "$toDecimal",
+                        "$toDouble",
+                        "$toInt",
+                        "$toLong",
+                        "$toObjectId",
+                        "$toString",
+                        "$unset",
+                        "$unwind"].map(
                       (operator) => (
                         <button
                           key={operator}
@@ -2612,7 +1555,7 @@ async function connect() {
                     )}
                   </div>
                 </div>
-              ) : selectedOperator === "Arithmetic Expressions" ? (
+              ) : selectedOperator === "Arithmetic Expression" ? (
                 <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                   <h3 className="text-xl font-semibold text-white mb-4">
                     Arithmetic Expression Operators
@@ -2647,7 +1590,7 @@ async function connect() {
                     ))}
                   </div>
                 </div>
-              ) : selectedOperator === "Array Expressions" ? (
+              ) : selectedOperator === "Array Expression" ? (
                 <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                   <h3 className="text-xl font-semibold text-white mb-4">
                     Array Expression Operators
@@ -2730,7 +1673,7 @@ async function connect() {
                     ))}
                   </div>
                 </div>
-              ) : selectedOperator === "Bitwise Operators" ? (
+              ) : selectedOperator === "Bitwise" ? (
                 <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                   <h3 className="text-xl font-semibold text-white mb-4">
                     Bitwise Operators
@@ -2794,7 +1737,7 @@ async function connect() {
               ) : selectedOperator === "Boolean Expression" ? (
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                     <h3 className="text-xl font-semibold text-white mb-4">
-                      Bitwise Update Operators
+                      Boolean Expression Operators
                     </h3>
                     <div className="grid gap-3">
                       {["$and", "$not", "$or"].map((operator) => (
@@ -2915,7 +1858,7 @@ async function connect() {
               ) : selectedOperator === "Element Query" ? (
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                     <h3 className="text-xl font-semibold text-white mb-4">
-                      Data Size Operators
+                      Element Query Operators
                     </h3>
                     <div className="grid gap-3">
                       {["$exists", "$type"].map((operator) => (
@@ -2951,7 +1894,7 @@ async function connect() {
               ) : selectedOperator === "Field Update" ? (
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                     <h3 className="text-xl font-semibold text-white mb-4">
-                      Evaluation Query Operators
+                      Field Update Operators
                     </h3>
                     <div className="grid gap-3">
                       {[
@@ -3103,7 +2046,7 @@ async function connect() {
               ) : selectedOperator === "Timestamp Expression" ? (
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                     <h3 className="text-xl font-semibold text-white mb-4">
-                      Projection Operators
+                      Timestamp Expression Operators
                     </h3>
                     <div className="grid gap-3">
                       {["$tsSecond", "$tsIncrement"].map((operator) => (
@@ -3121,7 +2064,7 @@ async function connect() {
                 ) : selectedOperator === "Set Expression" ? (
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                     <h3 className="text-xl font-semibold text-white mb-4">
-                      Projection Operators
+                      Set Expression Operators
                     </h3>
                     <div className="grid gap-3">
                       {[
@@ -3162,10 +2105,10 @@ async function connect() {
                     ))}
                   </div>
                 </div>
-              ) : selectedOperator === "Window Operators" ? (
+              ) : selectedOperator === "Window" ? (
                   <div className="bg-neutral-800/50 backdrop-blur-sm rounded-lg border border-neutral-700/50 p-6">
                     <h3 className="text-xl font-semibold text-white mb-4">
-                      Variable Expression Operators
+                      Window Operators
                     </h3>
                     <div className="grid gap-3">
                       {[
